@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudHelp — учимся помогать друг другу</title>
+<style>
+:root{--navy:#172554;--blue:#4169e1;--sky:#eaf1ff;--mint:#dff7ef;--ink:#172033;--muted:#667085;--paper:#fbfcff;--line:#e7ebf3;--orange:#ffbd75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:23px;letter-spacing:-1px;color:var(--navy)}.brand span{color:var(--blue)}
+nav{display:flex;gap:20px;align-items:center;font-size:13px;color:#475467}nav a:hover{color:var(--blue)}.navbtn,.btn{background:var(--blue);color:white;padding:11px 18px;border-radius:12px;font-weight:700;display:inline-block}
+.menu{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.hero{padding:82px 0 70px;background:radial-gradient(circle at 85% 20%,#dce8ff 0,transparent 28%),linear-gradient(135deg,#f7f9ff,#eef5ff)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}.eyebrow{display:inline-block;background:#e1eaff;color:#3155ba;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;color:var(--navy);margin:20px 0}.hero p{font-size:18px;color:#536078;max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn.secondary{background:white;color:var(--navy);border:1px solid #d8e0ef}
+.visual{background:white;border:1px solid #e3eaf7;border-radius:28px;padding:25px;box-shadow:0 25px 65px #243c7518;transform:rotate(1deg)}
+.visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dot{width:9px;height:9px;border-radius:50%;background:#32c48d;display:inline-block;margin-right:6px}
+.person{display:flex;align-items:center;gap:12px;padding:13px;background:#f8faff;border-radius:15px;margin:10px 0}.avatar{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#dce7ff;font-size:20px}.person small{display:block;color:var(--muted)}.tag{margin-left:auto;background:var(--mint);color:#16815e;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{font-size:25px;color:var(--blue);display:block}.stat span{font-size:12px;color:var(--muted)}
+section{padding:76px 0}.section-top{max-width:700px;margin-bottom:32px}.kicker{color:var(--blue);font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.section-top h2{font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-1.3px;color:var(--navy);margin:10px 0}.section-top p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 8px 25px #1c2b4a08}.card h3{margin:10px 0 7px;color:var(--navy);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.icon{width:43px;height:43px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:21px}
+.problem{background:#fff}.highlight{background:var(--navy);color:white;border-radius:24px;padding:28px}.highlight h3{color:white;margin-top:0}.highlight p{color:#d8e2ff}.highlight strong{font-size:42px;color:#a9c2ff;display:block;line-height:1.1;margin:10px 0}
+.steps{counter-reset:step}.step{position:relative;padding-left:65px;min-height:58px;margin:18px 0}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:14px;background:var(--sky);color:var(--blue);font-weight:900;display:grid;place-items:center}.step b{color:var(--navy)}.step p{margin:3px 0;color:var(--muted);font-size:14px}
+.dark{background:#172554;color:white}.dark .section-top h2{color:white}.dark .section-top p{color:#c4cce0}.dark .card{background:#223363;border-color:#344879}.dark .card h3{color:white}.dark .card p{color:#d0d8eb}
+.price{font-size:32px;color:var(--blue);font-weight:900}.pill{display:inline-block;border-radius:30px;background:#edf2ff;color:#3659bd;padding:5px 10px;font-size:11px;font-weight:800}
+table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden;font-size:14px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}th{background:#edf2ff;color:var(--navy)}td{color:#475467}tr:last-child td{border-bottom:0}.total td{font-weight:900;color:var(--navy);background:#f7f9ff}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.team{display:flex;gap:14px;align-items:center}.team .avatar{width:54px;height:54px}
+footer{background:#101b3c;color:#d5def2;padding:45px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot b{font-size:23px;color:white}.foot p{font-size:13px;color:#aebbd8;margin:5px 0}
+@media(max-width:850px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.menu{display:block}.navbtn{display:none}.hero-grid{grid-template-columns:1fr}.visual{max-width:520px}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){section{padding:55px 0}.hero{padding:58px 0}.grid3,.grid2,.stats{grid-template-columns:1fr}.foot{display:block}.foot>div+div{margin-top:18px}h1{letter-spacing:-1.7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">Stud<span>Help</span></a>
+<nav id="links"><a href="#about">О проекте</a><a href="#how">Как работает</a><a href="#features">Возможности</a><a href="#market">Рынок</a><a href="#team">Команда</a><a href="#budget">Бюджет</a></nav>
+<a class="navbtn" href="#how">Как это работает</a><button class="menu" onclick="document.getElementById('links').style.display=document.getElementById('links').style.display==='flex'?'none':'flex'">☰</button>
+</div></header>
+<main id="home">
+<div class="hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">ПЛАТФОРМА СТУДЕНЧЕСКОЙ ВЗАИМОПОМОЩИ</span>
+<h1>Знаниями<br>делятся —<br><span style="color:#4169e1">вместе растут.</span></h1>
+<p>StudHelp помогает студентам находить друг друга, разбираться в сложных темах и обмениваться знаниями с помощью внутренней системы баллов.</p>
+<div class="hero-actions"><a class="btn" href="#how">Узнать больше ↗</a><a class="btn secondary" href="#features">Возможности платформы</a></div>
+<div class="stats"><div class="stat"><b>10</b><span>стартовых баллов</span></div><div class="stat"><b>+10</b><span>за помощь</span></div><div class="stat"><b>−5</b><span>за полученную помощь</span></div></div>
+</div>
+<div class="visual"><div class="visual-head"><b style="color:#172554">Подбор студентов</b><span class="pill">● онлайн</span></div>
+<div class="person"><div class="avatar">👩‍🎓</div><div><b>Алина, 2 курс</b><small>Математика · готова помочь</small></div><span class="tag">+10 баллов</span></div>
+<div class="person"><div class="avatar" style="background:#fcebdc">👨‍🎓</div><div><b>Максим, 1 курс</b><small>Физика · нужна помощь</small></div><span class="tag" style="background:#e8edff;color:#4169e1">Запрос</span></div>
+<div style="background:#f2f6ff;padding:16px;border-radius:15px;margin-top:16px;color:#536078;font-size:13px">🤝 <b style="color:#172554">Взаимопомощь без обязательной оплаты</b><br>Находи партнёров по предмету, договаривайся о занятиях и делись опытом.</div>
+</div></div></div>
+
+<section id="about" class="problem"><div class="wrap">
+<div class="section-top"><span class="kicker">01 / О ПРОЕКТЕ</span><h2>Учёба становится проще, когда рядом есть тот, кто объяснит</h2><p>StudHelp — адаптивная интернет-платформа для студентов колледжей и вузов. Её идея — превратить разрозненный поиск помощи в понятную систему взаимного обучения.</p></div>
+<div class="grid2"><div class="highlight"><h3>Почему это важно?</h3><strong>57,1%</strong><p>респондентов отдельного исследования социальной устойчивости студентов российских вузов сообщили о трудностях в учёбе и адаптации в 2020 году. Это результат конкретного исследования, а не оценка всех студентов России.</p></div>
+<div class="card"><div class="icon">🎯</div><h3>Цель проекта</h3><p>Создать онлайн-платформу, которая позволит находить людей для обмена знаниями, получать помощь по учебным предметам и делиться собственными знаниями. Внутренняя система баллов будет мотивировать студентов помогать друг другу.</p></div></div>
+<p class="note">Источник показателя: исследование социальной устойчивости студентов российских вузов — ссылка приведена в паспорте проекта.</p>
+</div></section>
+
+<section id="how"><div class="wrap"><div class="section-top"><span class="kicker">02 / ПРИНЦИП РАБОТЫ</span><h2>Четыре шага к совместному результату</h2><p>Платформа объединяет поиск партнёра, договорённости и учёт взаимной помощи.</p></div>
+<div class="grid2"><div>
+<div class="step"><b>Создай профиль</b><p>Укажи учебное заведение, курс, предметы, по которым можешь помочь, и темы, в которых нужна поддержка.</p></div>
+<div class="step"><b>Найди партнёра</b><p>Выбери предмет, курс, формат занятия — онлайн или очно — и удобное время.</p></div>
+<div class="step"><b>Договорись о занятии</b><p>Согласуй тему и дату, общайся в чате и обменивайся учебными файлами.</p></div>
+<div class="step"><b>Подтверди и оцени</b><p>После занятия обе стороны подтверждают его проведение, а система обновляет баллы и позволяет оставить отзыв.</p></div>
+</div>
+<div class="card" style="background:#f1f5ff"><div class="icon">⭐</div><h3>Балльная система StudHelp</h3><div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #dce5f7"><span>При регистрации</span><b style="color:#4169e1">+10 баллов</b></div><div style="display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #dce5f7"><span>За проведённое занятие</span><b style="color:#16815e">+10 баллов</b></div><div style="display:flex;justify-content:space-between;padding:15px 0"><span>За полученную помощь</span><b style="color:#d47738">−5 баллов</b></div><p class="note">Начисление и списание выполняются после подтверждения занятия. Баланс сопровождается историей операций.</p></div></div>
+</div></section>
+
+<section id="features" class="dark"><div class="wrap"><div class="section-top"><span class="kicker" style="color:#a9c2ff">03 / ВОЗМОЖНОСТИ</span><h2>Всё необходимое для взаимного обучения — в одном месте</h2><p>Первая версия сосредоточена на основных сценариях, которые помогают студентам находить друг друга и проводить занятия.</p></div>
+<div class="grid3">
+<div class="card"><div class="icon">👤</div><h3>Профиль и компетенции</h3><p>Учебное заведение, курс, предметы и темы, по которым студент готов учиться или помогать.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>Поиск партнёра</h3><p>Подбор по предмету, курсу, формату занятия и доступному времени.</p></div>
+<div class="card"><div class="icon">💬</div><h3>Запись и чат</h3><p>Согласование темы, даты и формата, сообщения и обмен учебными файлами.</p></div>
+<div class="card"><div class="icon">🪙</div><h3>Балльный кошелёк</h3><p>Стартовые баллы, начисления и списания за подтверждённые занятия, история операций.</p></div>
+<div class="card"><div class="icon">🌟</div><h3>Отзывы и доверие</h3><p>Отзывы после занятий, жалобы, блокировка нарушителей и модерация материалов.</p></div>
+<div class="card"><div class="icon">📚</div><h3>Развитие платформы</h3><p>В перспективе: учебные группы, библиотека конспектов, календарь, уведомления и видеосвязь через внешний сервис.</p></div>
+</div></div></section>
+
+<section id="audience"><div class="wrap"><div class="section-top"><span class="kicker">04 / ДЛЯ КОГО</span><h2>Студенты помогают студентам</h2><p>На первом этапе платформа ориентирована на студентов колледжей и вузов, затем возможен выход в другие регионы.</p></div>
+<div class="grid2">
+<div class="card"><span class="pill">B2C · ОСНОВНАЯ АУДИТОРИЯ</span><h3>Студенты 16–25 лет</h3><p>Тем, кому нужна помощь по отдельным предметам, подготовка к экзаменам или возможность делиться знаниями и получать баллы.</p></div>
+<div class="card"><span class="pill">B2C · НАСТАВНИКИ</span><h3>Старшекурсники</h3><p>Студенты, которые хорошо знают отдельные дисциплины и готовы помогать младшим курсам, получая баллы и репутацию.</p></div>
+<div class="card"><span class="pill">B2B · ОБРАЗОВАНИЕ</span><h3>Колледжи и университеты</h3><p>Могут использовать платформу для поддержки адаптации первокурсников и развития наставничества.</p></div>
+<div class="card"><span class="pill">B2B · СООБЩЕСТВА</span><h3>Образовательные центры и объединения</h3><p>Могут подключать StudHelp для организации студенческого сообщества и взаимной поддержки.</p></div>
+</div></div></section>
+
+<section id="market" style="background:#f1f5ff"><div class="wrap"><div class="section-top"><span class="kicker">05 / РЫНОК</span><h2>Потенциал проекта в цифрах</h2><p>Оценка для России, рассчитанная по численности студентов вузов и организаций СПО и цене премиум-подписки 299 ₽ в месяц.</p></div>
+<div class="grid3">
+<div class="card"><span class="pill">TAM · ОБЩИЙ РЫНОК</span><div class="price">29,72 млрд ₽</div><p>8,283 млн студентов × 299 ₽ × 12 месяцев. Теоретический годовой объём, если бы вся аудитория оформила подписку.</p></div>
+<div class="card"><span class="pill">SAM · ДОСТУПНЫЙ РЫНОК</span><div class="price">713,4 млн ₽</div><p>При допущениях проекта: 20% заинтересованных пользователей и 12% платящих среди них.</p></div>
+<div class="card"><span class="pill">SOM · ЦЕЛЬ НА 2–3 ГОДА</span><div class="price">430 560 ₽</div><p>1 000 зарегистрированных пользователей и 12% платящих по 299 ₽ в месяц.</p></div>
+</div><p class="note">Численность аудитории — Росстат, сборник «Социальное положение и уровень жизни населения России. 2025», данные за 2024/25 учебный год. Доли 20% и 12% — проектные допущения, которые необходимо проверить опросом и пилотным запуском. <a href="https://rosstat.gov.ru/storage/mediabank/Soc_pol_2025.pdf" target="_blank" style="color:#4169e1;text-decoration:underline">Источник Росстата ↗</a></p>
+</div></section>
+
+<section><div class="wrap"><div class="section-top"><span class="kicker">06 / АНАЛОГИ</span><h2>Чем StudHelp отличается</h2><p>На рынке уже есть сервисы поиска репетиторов и учебных материалов. StudHelp делает акцент на взаимной помощи между студентами.</p></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Аналог</th><th>Что предлагает</th><th>Отличие StudHelp</th></tr></thead><tbody>
+<tr><td><b>Профи.ру</b></td><td>Поиск специалистов, отзывы, выбор цены и заказ услуг.</td><td>Обмен знаниями между студентами и внутренние баллы вместо обязательной оплаты каждого занятия.</td></tr>
+<tr><td><b>Studocu</b></td><td>Поиск и обмен конспектами и учебными документами.</td><td>Главный акцент — подбор партнёра и проведение взаимных занятий.</td></tr>
+<tr><td><b>Студенческие чаты</b></td><td>Общение и поиск помощи в группах и сообществах.</td><td>Структурированные профили, поиск, запись, баллы и подтверждение занятий.</td></tr>
+<tr><td><b>Онлайн-школы</b></td><td>Курсы, занятия с преподавателями и учебные материалы.</td><td>Взаимопомощь «студент — студенту», а не покупка курса.</td></tr>
+</tbody></table></div><p class="note">Цены и условия аналогов могут меняться; перед подачей заявки их следует повторно проверить на официальных сайтах.</p>
+</div></section>
+
+<section style="background:#fff"><div class="wrap"><div class="section-top"><span class="kicker">07 / ПРЕИМУЩЕСТВА</span><h2>Почему студенты выберут StudHelp</h2></div>
+<div class="grid3">
+<div class="card"><div class="icon">🤝</div><h3>Обмен вместо оплаты</h3><p>Можно получить учебную помощь за внутренние баллы, без обязательной оплаты каждого занятия.</p></div>
+<div class="card"><div class="icon">🔄</div><h3>Равные роли</h3><p>Один студент может быть наставником по одному предмету и учеником по другому.</p></div>
+<div class="card"><div class="icon">🎯</div><h3>Точный подбор</h3><p>Предмет, курс, тема и формат помогают найти подходящего партнёра точнее, чем общий чат.</p></div>
+</div></div></section>
+
+<section id="technology" style="background:#f1f5ff"><div class="wrap"><div class="section-top"><span class="kicker">08 / ТЕХНОЛОГИИ</span><h2>Сначала — удобный веб-прототип</h2><p>На первом этапе создаётся адаптивный сайт, который работает в браузере на компьютере и смартфоне. Отдельные приложения для iOS и Android на старте не разрабатываются.</p></div>
+<div class="grid3">
+<div class="card"><div class="icon">🖥️</div><h3>Интерфейс</h3><p>HTML, CSS, JavaScript и React. Страницы регистрации, профиля, поиска, занятий и личного кабинета.</p></div>
+<div class="card"><div class="icon">⚙️</div><h3>Серверная часть</h3><p>Python (например, Django или FastAPI): вход, поиск, заявки, сообщения, отзывы и операции с баллами.</p></div>
+<div class="card"><div class="icon">🗄️</div><h3>База данных</h3><p>PostgreSQL для хранения пользователей, учебных заведений, предметов, занятий, отзывов и журнала баллов.</p></div>
+</div><div class="card" style="margin-top:18px"><h3>Безопасность и этапы</h3><p>Предусмотрены HTTPS, хеширование паролей, разграничение доступа, резервное копирование, журналирование действий и модерация жалоб. Персональные данные обрабатываются с учётом требований 152-ФЗ. Этапы: проектирование → профили и регистрация → поиск и заявки → чат и баллы → тестирование → пилотный запуск.</p></div></div></section>
+
+<section id="team"><div class="wrap"><div class="section-top"><span class="kicker">09 / КОМАНДА</span><h2>Люди, которые развивают идею</h2><p>Команда проекта формируется. Некоторые роли планируется закрыть по мере разработки.</p></div>
+<div class="grid2">
+<div class="card"><div class="team"><div class="avatar">👩🏻‍💼</div><div><h3 style="margin:0">Никитина Ева</h3><p>Координация проекта и контроль сроков · руководитель</p></div></div></div>
+<div class="card"><div class="team"><div class="avatar">🎨</div><div><h3 style="margin:0">Сабахова Руфина</h3><p>Макеты и оформление интерфейса · дизайнер</p></div></div></div>
+<div class="card"><div class="team"><div class="avatar">💻</div><div><h3 style="margin:0">Разработчик — требуется</h3><p>Создание сайта, функционала и базы данных · проектная работа / фриланс</p></div></div></div>
+<div class="card"><div class="team"><div class="avatar">🛡️</div><div><h3 style="margin:0">Модератор — требуется</h3><p>Проверка материалов и помощь пользователям · частичная занятость</p></div></div></div>
+</div><p class="note">В паспорте проекта руководитель также указан как ФИО, требующее уточнения. Роли и состав команды могут быть актуализированы.</p></div></section>
+
+<section id="budget" style="background:#f1f5ff"><div class="wrap"><div class="section-top"><span class="kicker">10 / БЮДЖЕТ</span><h2>1 000 000 ₽ на разработку и запуск</h2><p>Предварительная смета проекта. Источник финансирования по всем статьям — грант.</p></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Статья расходов</th><th>Сумма</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>Разработка интернет-платформы</td><td>300 000 ₽</td><td>Регистрация, профили, поиск, чат, баллы</td></tr>
+<tr><td>Мобильное приложение (Android/iOS)</td><td>200 000 ₽</td><td>Доступ с телефона</td></tr>
+<tr><td>Дизайн интерфейса и сценарии</td><td>80 000 ₽</td><td>Макеты и UX-дизайн</td></tr>
+<tr><td>База данных и хостинг</td><td>60 000 ₽</td><td>Хранение данных и работа сервиса</td></tr>
+<tr><td>Тестирование и исправления</td><td>50 000 ₽</td><td>Проверка и доработка</td></tr>
+<tr><td>Маркетинг и продвижение</td><td>120 000 ₽</td><td>Привлечение первых 1 000 пользователей</td></tr>
+<tr><td>Модератор / поддержка (12 мес.)</td><td>90 000 ₽</td><td>Работа сообщества</td></tr>
+<tr><td>Юридические расходы</td><td>40 000 ₽</td><td>Политика конфиденциальности, 152-ФЗ</td></tr>
+<tr><td>Непредвиденные расходы</td><td>60 000 ₽</td><td>Резерв</td></tr>
+<tr class="total"><td>ИТОГО</td><td>1 000 000 ₽</td><td>Предварительная оценка</td></tr>
+</tbody></table></div><p class="note">В смете сохранены статьи из паспорта проекта. При этом концепция первой версии описывает веб-прототип, а отдельное мобильное приложение указано в бюджете — это стоит согласовать перед подачей заявки.</p>
+</div></section>
+
+<section id="business"><div class="wrap"><div class="section-top"><span class="kicker">11 / БИЗНЕС-МОДЕЛЬ</span><h2>Как StudHelp будет зарабатывать</h2><p>Условно-бесплатная модель: основные функции доступны бесплатно, дополнительные возможности — по подписке и через партнёрства.</p></div>
+<div class="grid3">
+<div class="card"><span class="pill">B2C · ПОДПИСКА</span><h3>Бесплатный тариф</h3><div class="price">0 ₽</div><p>Поиск, чат, обмен материалами и до двух занятий в неделю.</p><hr style="border:0;border-top:1px solid #e7ebf3;margin:18px 0"><h3>Премиум</h3><div class="price">299 ₽<small style="font-size:14px;color:#667085"> / мес.</small></div><p>Без недельного ограничения, расширенные фильтры и статистика.</p></div>
+<div class="card"><span class="pill">B2B · ЛИЦЕНЗИИ</span><h3>Для учебных заведений</h3><div class="price">25 000 ₽<small style="font-size:14px;color:#667085"> / год</small></div><p>План: 5 организаций. Доступ к платформе для наставничества и базовая статистика активности.</p></div>
+<div class="card"><span class="pill">ПАРТНЁРСТВО</span><h3>Партнёрское размещение</h3><div class="price">10 000 ₽<small style="font-size:14px;color:#667085"> / мес.</small></div><p>План: один образовательный партнёр на шесть месяцев. Доход появится после договорённостей.</p></div>
+</div>
+<div class="highlight" style="margin-top:20px"><h3>Прогнозная выручка при достижении цели в 1 000 пользователей</h3><strong>615 560 ₽ / год</strong><p>430 560 ₽ от премиум-подписки + 125 000 ₽ от B2B-лицензий + 60 000 ₽ от партнёрского размещения. Это целевой сценарий, а не гарантированный доход. Операционные расходы предварительно оцениваются в 150 000–200 000 ₽ в год.</p></div>
+</div></section>
+
+<section style="padding:55px 0;background:#eaf1ff"><div class="wrap" style="text-align:center;max-width:760px"><span class="kicker">STUDHELP</span><h2 style="font-size:clamp(30px,4vw,44px);color:#172554;line-height:1.15">Каждый может научить. Каждый может научиться.</h2><p style="color:#667085">Создаём пространство, где студенты поддерживают друг друга и растут вместе.</p><a class="btn" href="#home">Наверх ↑</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><b>StudHelp</b><p>Платформа взаимопомощи студентов</p></div><div><p>Команда проекта</p><p>Никитина Ева · Сабахова Руфина</p><p>2 курс · группа БИ-АПБ-203Б</p></div></div></footer>
+</body></html>
